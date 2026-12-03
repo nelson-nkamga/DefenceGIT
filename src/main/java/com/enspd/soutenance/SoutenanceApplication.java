@@ -1,13 +1,14 @@
-package com.enspd.soutenance;
+package com.enspd.soutenances;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
+@EnableJpaAuditing
 @SpringBootApplication
 public class SoutenanceApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(SoutenanceApplication.class, args);
 	}
-
 }
