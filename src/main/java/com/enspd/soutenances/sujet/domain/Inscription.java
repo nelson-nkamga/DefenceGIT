@@ -25,4 +25,8 @@ public class Inscription extends BaseEntity {
     @Column(name="date_inscription",nullable=false) private LocalDate dateInscription=LocalDate.now();
     @Enumerated(EnumType.STRING) @Column(nullable=false,length=20) private StatutInscription statut=StatutInscription.INSCRIT;
     public Inscription() {}
+    public Inscription(Etudiant etudiant,Campagne campagne) { this.etudiant=etudiant; this.campagne=campagne; }
+    public Etudiant getEtudiant(){return etudiant;} public Campagne getCampagne(){return campagne;}
+    public LocalDate getDateInscription(){return dateInscription;} public StatutInscription getStatut(){return statut;}
+
 }

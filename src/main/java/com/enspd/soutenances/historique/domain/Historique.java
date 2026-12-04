@@ -12,4 +12,15 @@ public class Historique extends BaseEntity {
  @Column(name="date_action",nullable=false) private Instant dateAction=Instant.now();
  @Column(columnDefinition="text") private String commentaire;
  public Historique() {}
+ public Historique(Utilisateur auteur,String action,String typeObjet,Long idObjet,String commentaire) {
+  this.auteur=auteur; this.action=action; this.typeObjet=typeObjet; this.idObjet=idObjet; this.commentaire=commentaire;
+ }
+ public Historique(Utilisateur auteur, String action, String typeObjet, Long idObjet, Instant dateAction, String commentaire) {
+ this.auteur = auteur;
+ this.action = action;
+ this.typeObjet = typeObjet;
+ this.idObjet = idObjet;
+ this.dateAction = dateAction;
+ this.commentaire = commentaire;
+ }
 }
