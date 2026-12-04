@@ -15,7 +15,9 @@ app:
   storage:
     path: ${APP_STORAGE_PATH:storage/documents}
   jwt:
-    secret: ${APP_JWT_SECRET:}
+    secret: ${APP_JWT_SECRET}
+  cookie:
+    refresh-secure: ${REFRESH_COOKIE_SECURE:false}
   cors:
     allowed-origins: http://localhost:5173
 

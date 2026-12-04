@@ -17,8 +17,8 @@ import java.time.Instant;
 public abstract class BaseEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private java.util.UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @CreatedDate
     @Column(name = "cree_le", nullable = false, updatable = false)
@@ -28,15 +28,18 @@ public abstract class BaseEntity {
     @Column(name = "modifie_le", nullable = false)
     private Instant modifieLe;
 
-    public java.util.UUID getId() {
-        return id;
+    public Long getId() { return id; }
+    public Instant getCreeLe() { return creeLe; }
+    public Instant getModifieLe() { return modifieLe; }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        BaseEntity autre = (BaseEntity) obj;
+        return id != null && id.equals(autre.id);
     }
 
-    public Instant getCreeLe() {
-        return creeLe;
-    }
-
-    public Instant getModifieLe() {
-        return modifieLe;
-    }
+    @Override
+    public int hashCode() { return getClass().hashCode(); }
 }
